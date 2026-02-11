@@ -8,11 +8,18 @@
 #include <iostream>
 #include <sstream>
 
+#include "Integer.h"
+#include "Boolean.h"
+#include "String.h"
+
+
+#define INVALID_TYPE nullptr
 
 class Parser
 {
 public:
 	static Type* parseString(std::string str);
+	static Type* getType(std::string str);
 
 private:
 

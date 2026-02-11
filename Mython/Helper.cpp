@@ -77,6 +77,17 @@ void Helper::removeLeadingZeros(std::string &str)
 	}
 }
 
+bool Helper::to_bool(const std::string& str)
+{
+	return str == "True"? true : false;
+}
+
+std::string Helper::replaceDoubleQuotes(std::string& str)
+{
+	std::string result = "'" + str.substr(1, str.length() - 2) + "'";
+	return result;
+}
+
 
 
 

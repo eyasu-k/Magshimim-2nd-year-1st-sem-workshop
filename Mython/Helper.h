@@ -42,4 +42,12 @@ public:
 	// remove leading zeros from the beginning of the string
 	static void removeLeadingZeros(std::string &str); 
 
+	//additional mothods are listed below:
+
+
+	//converts 'True' or 'False' to a real boolean value
+	static bool to_bool(const std::string& str);
+
+	//
+	static std::string replaceDoubleQuotes(std::string& str);
 };

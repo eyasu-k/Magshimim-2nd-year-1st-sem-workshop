@@ -13,29 +13,44 @@ int main(int argc,char **argv)
 	std::cout << WELCOME << YOUR_NAME << std::endl;
 
 	std::string input_string;
-
-	// get new command from user
-	std::cout << ">>> ";
-	std::getline(std::cin, input_string);
-	
-	while (input_string != "quit()")
+	do
 	{
 		try
 		{
-			// parsing command
-			Parser::parseString(input_string);
-
-			// get new command from user
 			std::cout << ">>> ";
 			std::getline(std::cin, input_string);
+			if (input_string != "quit()")
+			{
+				// parsing command
+				Type* newVar = Parser::parseString(input_string);
+				if (newVar == INVALID_TYPE)
+				{
+					throw SyntaxException("Syntax Error: A variable of an invalid type is entered.");
+				}
+				if (newVar->isPrintable())
+				{
+					std::cout << newVar->toString() << std::endl;
+				}
+				if (newVar->getIsTemp())
+				{
+					delete newVar;
+				}
+			}
+
+			// get new command from user
 		}
 		catch (const IndentationException& e)
 		{
 			input_string = "";
 			std::cerr << "Indentation Exception thrown:"<<std::endl << e.what() << std::endl;
 		}
+		catch (const SyntaxException& e)
+		{
+			input_string = "";
+			std::cerr << "Syntax Exception thrown: " << std::endl << e.what() << std::endl;
+		}
 
-	}
+	} while (input_string != "quit()");
 
 	return 0;
 }
