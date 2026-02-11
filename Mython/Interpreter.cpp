@@ -1,5 +1,6 @@
 #include "Type.h"
 #include "InterpreterException.h"
+#include "IndentationException.h"
 #include "Parser.h"
 #include <iostream>
 
@@ -19,13 +20,21 @@ int main(int argc,char **argv)
 	
 	while (input_string != "quit()")
 	{
-		// parsing command
-		Parser::parseString(input_string);
+		try
+		{
+			// parsing command
+			Parser::parseString(input_string);
 
+			// get new command from user
+			std::cout << ">>> ";
+			std::getline(std::cin, input_string);
+		}
+		catch (const IndentationException& e)
+		{
+			input_string = "";
+			std::cerr << "Indentation Exception thrown:"<<std::endl << e.what() << std::endl;
+		}
 
-		// get new command from user
-		std::cout << ">>> ";
-		std::getline(std::cin, input_string);
 	}
 
 	return 0;

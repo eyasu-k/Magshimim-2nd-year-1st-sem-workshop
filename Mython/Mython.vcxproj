@@ -18,6 +18,20 @@
       <Platform>x64</Platform>
     </ProjectConfiguration>
   </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="Helper.h" />
+    <ClInclude Include="IndentationException.h" />
+    <ClInclude Include="InterpreterException.h" />
+    <ClInclude Include="Parser.h" />
+    <ClInclude Include="Type.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="Helper.cpp" />
+    <ClCompile Include="IndentationException.cpp" />
+    <ClCompile Include="Interpreter.cpp" />
+    <ClCompile Include="Parser.cpp" />
+    <ClCompile Include="Type.cpp" />
+  </ItemGroup>
   <PropertyGroup Label="Globals">
     <VCProjectVersion>17.0</VCProjectVersion>
     <Keyword>Win32Proj</Keyword>
@@ -125,20 +139,6 @@
       <GenerateDebugInformation>true</GenerateDebugInformation>
     </Link>
   </ItemDefinitionGroup>
-  <ItemGroup>
-    <ClCompile Include="..\Helper.cpp" />
-    <ClCompile Include="..\IndentationException.cpp" />
-    <ClCompile Include="..\Interpreter.cpp" />
-    <ClCompile Include="..\Parser.cpp" />
-    <ClCompile Include="..\Type.cpp" />
-  </ItemGroup>
-  <ItemGroup>
-    <ClInclude Include="..\Helper.h" />
-    <ClInclude Include="..\IndentationException.h" />
-    <ClInclude Include="..\InterpreterException.h" />
-    <ClInclude Include="..\Parser.h" />
-    <ClInclude Include="..\Type.h" />
-  </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
   </ImportGroup>
