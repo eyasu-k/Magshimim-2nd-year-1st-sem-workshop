@@ -1,8 +1,10 @@
 #include "Type.h"
 #include "InterpreterException.h"
 #include "IndentationException.h"
+#include "NameErrorException.h"
 #include "Parser.h"
 #include <iostream>
+#include <unordered_map>
 
 #define WELCOME "Welcome to Magshimim Python Interperter version 1.0 by "
 #define YOUR_NAME "PizzaEater68"
@@ -13,6 +15,7 @@ int main(int argc,char **argv)
 	std::cout << WELCOME << YOUR_NAME << std::endl;
 
 	std::string input_string;
+	std::unordered_map<std::string, Type*> memory;
 	do
 	{
 		try
@@ -22,7 +25,7 @@ int main(int argc,char **argv)
 			if (input_string != "quit()")
 			{
 				// parsing command
-				Type* newVar = Parser::parseString(input_string);
+				Type* newVar = Parser::parseString(input_string, memory);
 				if (newVar == INVALID_TYPE)
 				{
 					throw SyntaxException("Syntax Error: A variable of an invalid type is entered.");
@@ -49,8 +52,14 @@ int main(int argc,char **argv)
 			input_string = "";
 			std::cerr << "Syntax Exception thrown: " << std::endl << e.what() << std::endl;
 		}
+		catch (const NameErrorException& e)
+		{
+			std::cerr << e.what() << std::endl;
+		}
 
 	} while (input_string != "quit()");
+
+	Parser::clearMemory(memory);
 
 	return 0;
 }

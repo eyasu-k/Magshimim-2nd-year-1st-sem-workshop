@@ -6,6 +6,6 @@
 class Void : public Type
 {
 public:
-	Void();
+	Void(bool isTemp);
 	~Void() = default;
 };

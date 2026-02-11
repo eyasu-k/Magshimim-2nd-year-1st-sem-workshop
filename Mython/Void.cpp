@@ -1,3 +1,4 @@
 #include "Void.h"
 
-Void::Void(): Type(true, false, VOID_TYPE_NAME){}
+Void::Void(bool isTemp): Type(isTemp, false, VOID_TYPE_NAME){}
+
